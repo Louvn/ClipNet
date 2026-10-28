@@ -128,6 +128,16 @@
         "diff": "Comparer"
     },
 
+    "notifications": {
+        "title": "Notifications",
+        "content": {
+            "article_comment": "<user>@{{user}}</user> a commenté ton article <article>{{article}}</article>.",
+            "article_like": "<user>@{{user}}</user> aime ton article <article>{{article}}</article>.",
+            "article_edit": "<user>@{{user}}</user> a modifié ton article <article>{{article}}</article>.",
+            "comment_reply": "<user>@{{user}}</user> a répondu à ton commentaire sur <article>{{article}}</article>."
+        }
+    },
+
     "draft": {
         "draftFound": "Brouillon trouvé",
         "info": "Un brouillon enregistré automatiquement a été trouvé. Voulez-vous l’utiliser ?",

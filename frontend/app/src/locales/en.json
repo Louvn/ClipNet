@@ -128,6 +128,16 @@
         "diff": "Compare"
     },
 
+    "notifications": {
+        "title": "Notifications",
+        "content": {
+            "article_comment": "<user>@{{user}}</user> commented on your article <article>{{article}}</article>.",
+            "article_like": "<user>@{{user}}</user> likes your article <article>{{article}}</article>.",
+            "article_edit": "<user>@{{user}}</user> edited your article <article>{{article}}</article>.",
+            "comment_reply": "<user>@{{user}}</user> replied to your comment on <article>{{article}}</article>."
+        }
+    },
+
     "draft": {
         "draftFound": "Draft found",
         "info": "An automatically saved draft was found. Would you like to use it?",

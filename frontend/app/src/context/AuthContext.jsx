@@ -56,7 +56,11 @@ export function AuthContextProvider({ children }) {
                 localStorage.removeItem("jwt");
             }
 
-            if (!jwt) return;
+            if (!jwt) {
+                setUser(null);
+                setUserLoading(false);
+                return;
+            }
 
             const user = await reloadUser(); // load user from jwt
             // welcome message on new login (username doesn't exist in the case of a banned user)

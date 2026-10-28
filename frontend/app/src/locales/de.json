@@ -128,6 +128,16 @@
         "diff": "Versionsvergleich"
     },
 
+    "notifications": {
+        "title": "Benachrichtigungen",
+        "content": {
+            "article_comment": "<user>@{{user}}</user> hat deinen Artikel <article>{{article}}</article> kommentiert.",
+            "article_like": "<user>@{{user}}</user> gefällt dein Artikel <article>{{article}}</article>.",
+            "article_edit": "<user>@{{user}}</user> hat deinen Artikel <article>{{article}}</article> bearbeitet.",
+            "comment_reply": "<user>@{{user}}</user> hat auf deinen Kommentar zu <article>{{article}}</article> geantwortet."
+        }
+    },
+
     "draft": {
         "draftFound": "Entwurf gefunden",
         "info": "Es wurde ein automatisch gespeicherter Entwurf gefunden. Möchtest du ihn verwenden?",

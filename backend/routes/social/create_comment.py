@@ -40,11 +40,11 @@ def create_comment(data: CommentCreateData, db = Depends(get_db), user = Depends
     # -- notifications --
 
     # notify op of article
-    if (existing_article.op_id != user.id and existing_article.op_id != parent.user_id):
+    if (existing_article.op_id != user.id and existing_article.op_id != getattr(parent, "user_id", None)):
         notify(db, existing_article.op_id, NotificationType.article_comment, user.id, existing_article.id)
 
     # notify user of parent comment
-    if (parent and parent.user_id != user.id):
+    if (parent and getattr(parent, "user_id", None) != user.id):
         notify(db, parent.user_id, NotificationType.comment_reply, user.id, existing_article.id)
 
 

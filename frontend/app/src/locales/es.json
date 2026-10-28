@@ -135,6 +135,16 @@
         "overwrite": "Sobrescribir"
     },
 
+    "notifications": {
+        "title": "Notificaciones",
+        "content": {
+            "article_comment": "<user>@{{user}}</user> ha comentado tu artículo <article>{{article}}</article>.",
+            "article_like": "A <user>@{{user}}</user> le gusta tu artículo <article>{{article}}</article>.",
+            "article_edit": "<user>@{{user}}</user> ha editado tu artículo <article>{{article}}</article>.",
+            "comment_reply": "<user>@{{user}}</user> ha respondido a tu comentario en <article>{{article}}</article>."
+        }
+    },
+
     "user": {
         "title": "Usuario",
         "title_one": "Usuario",

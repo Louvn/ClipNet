@@ -128,6 +128,16 @@
         "diff": "Vergelijken"
     },
 
+    "notifications": {
+        "title": "Meldingen",
+        "content": {
+            "article_comment": "<user>@{{user}}</user> heeft een reactie geplaatst op je artikel <article>{{article}}</article>.",
+            "article_like": "<user>@{{user}}</user> vindt je artikel <article>{{article}}</article> leuk.",
+            "article_edit": "<user>@{{user}}</user> heeft je artikel <article>{{article}}</article> bewerkt.",
+            "comment_reply": "<user>@{{user}}</user> heeft gereageerd op je reactie bij <article>{{article}}</article>."
+        }
+    },
+
     "draft": {
         "draftFound": "Concept gevonden",
         "info": "Er is een automatisch opgeslagen concept gevonden. Wil je dit gebruiken?",

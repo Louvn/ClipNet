@@ -17,7 +17,7 @@
 
 .ProfilePicture {
     height: 100%;
-    background-color: darkseagreen;
+    background-color: var(--content-type-user-color);
     border-radius: 8px;
 }
 .UserInfo h1 {

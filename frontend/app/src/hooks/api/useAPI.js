@@ -49,7 +49,7 @@ export function useAPI() {
 
             throw error;
         }
-    }, [jwt, setJwt, location, navigate, toast, setUser, t])
+    }, [jwt, location, navigate, toast, t])
 
     return apiFetch;
 }

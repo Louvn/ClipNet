@@ -23,6 +23,7 @@ import ImageLibraryPage from "./pages/ImageLibraryPage";
 import ArticleHistory from "./pages/ArticleHistory";
 import Revision from "./pages/Revision";
 import RevisionDiff from "pages/RevisionDiff";
+import Notifications from "pages/Notifications";
 
 function App() {
 
@@ -77,6 +78,7 @@ function App() {
 
                                 <Route path="/editor" element={<ArticleEditor />} />
                                 <Route path="/search" element={<Search />} />
+                                <Route path="/notifications"element={<Notifications />} />
                                 
                                 <Route path="/community/user/:id" element={<UserProfile />} />
                                 <Route path="/settings" element={<Settings />} />
