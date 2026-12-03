@@ -135,7 +135,8 @@
             "article_like": "<user>@{{user}}</user> likes your article <article>{{article}}</article>.",
             "article_edit": "<user>@{{user}}</user> edited your article <article>{{article}}</article>.",
             "comment_reply": "<user>@{{user}}</user> replied to your comment on <article>{{article}}</article>."
-        }
+        },
+        "noNotifications": "No notifications yet."
     },
 
     "draft": {

@@ -42,11 +42,6 @@ body {
     background-color: var(--bg-color);
 }
 
-html {
-    scroll-snap-type: y proximity;
-    scroll-padding-top: 64px;
-}
-
 a, Link {
     text-decoration: none;
     color: var(--text-color);
@@ -57,7 +52,7 @@ hr {
     margin: 8px 0;
 }
 
-i {
+i, em {
     color: var(--secondary-text-color);
 }
 
