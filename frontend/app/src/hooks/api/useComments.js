@@ -27,7 +27,7 @@ export function useComments(article_id) {
             .catch(setError)
 
             .finally(() => setLoading(false))
-    }, [apiFetch, setLoading, setStatus, setComments, article_id]);
+    }, [apiFetch, article_id]);
 
     useEffect(() => {
 

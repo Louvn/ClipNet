@@ -10,6 +10,8 @@ import { WikiIndexContextProvider } from './context/WikiIndexContext';
 import { UserIndexContextProvider } from './context/UserIndexContext';
 import { ImageIndexContextProvider } from "./context/ImageIndexContext.jsx";
 import { ToastNotificationContextProvider } from './context/ToastNotificationContext';
+import { CacheContextProvider } from './context/CacheContext.jsx';
+import { NotificationContextProvider } from 'context/NotificationsContext';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
@@ -18,17 +20,23 @@ root.render(
 
         <ToastNotificationContextProvider>
         <AuthContextProvider>
+        <NotificationContextProvider>
 
             <WikiIndexContextProvider>
             <UserIndexContextProvider>
             <ImageIndexContextProvider>
+
+                <CacheContextProvider>
                     
-                <App />    
+                    <App />
+                       
+                </CacheContextProvider> 
                 
             </ImageIndexContextProvider>
             </UserIndexContextProvider>
             </WikiIndexContextProvider>
             
+        </NotificationContextProvider>
         </AuthContextProvider>
         </ToastNotificationContextProvider>
 

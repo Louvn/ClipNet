@@ -24,5 +24,5 @@ export function useSettings() {
 
     }, [apiFetch]);
 
-    return {settings, setSettings, loading, error};
+    return {settings, loading, error};
 }

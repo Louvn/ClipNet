@@ -31,5 +31,5 @@ export function useUser(user_id) {
 
     }, [user_id, apiFetch]);
 
-    return {user, setUser, loading, error, status};
+    return {user, loading, error, status};
 }

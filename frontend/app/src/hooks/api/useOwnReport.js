@@ -24,5 +24,5 @@ export function useOwnReport(article_id) {
 
     }, [apiFetch, article_id]);
 
-    return {report, setReport, loading, error};
+    return {report, loading, error};
 }

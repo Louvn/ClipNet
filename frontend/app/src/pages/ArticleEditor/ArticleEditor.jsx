@@ -2,16 +2,20 @@ import { Navigate, useNavigate, useParams, useSearchParams } from "react-router-
 import styles from "./styles.module.css";
 import { useArticle } from "../../hooks/api/useArticle";
 import { useEffect, useState } from "react";
-import WikiTextEditor from "../../components/WikiTextEditor";
+import WikiTextEditor from "../../features/editor/components/WikiTextEditor";
 import { useAPI } from "../../hooks/api/useAPI";
-import Medium from "../../components/Medium";
-import Loader from "../../components/Loader";
-import PopUp from "../../components/PopUp";
-import SimpleButton from "../../components/SimpleButton";
+import Medium from "components/Medium";
+import Loader from "components/Loader";
+import PopUp from "components/PopUp";
+import SimpleButton from "components/SimpleButton";
 import { useToastNotification, notificationTypeSuccess } from "../../context/ToastNotificationContext";
 import { useTranslation } from "react-i18next";
-import LimitedInput from "../../components/LimitedInput";
-import useUndoRedo from "../../hooks/useUndoRedo";
+import LimitedInput from "components/LimitedInput";
+import useUndoRedo from "../../features/editor/hooks/useUndoRedo";
+import { useCache } from "../../context/CacheContext";
+import i18n from "../../i18n";
+import ConfirmPopUp from "components/ConfirmPopUp";
+import ActionLoading from "components/ActionLoading";
 
 function ArticleEditor() {
 
@@ -19,7 +23,8 @@ function ArticleEditor() {
     const [params] = useSearchParams();
 
     const apiFetch = useAPI();
-    const toastNotification  = useToastNotification();
+    const toast  = useToastNotification();
+    const {cacheItem, clearCache} = useCache();
 
     const navigate = useNavigate();
     const {slug} = useParams();
@@ -67,15 +72,22 @@ function ArticleEditor() {
     }, [title, content, article]);
     
     // redirect after publishing changes
-    const afterPublish = () => {
+    const afterPublish = async (res) => {
+        const data = await res.json();
+
         localStorage.removeItem(`draft${article?.id || ""}`);
 
-        toastNotification(t("toast.articlePublished"), notificationTypeSuccess);
-        navigate(isEdit ? `/wiki/${slug}` : "/");
+        // article edit delivers revision only => no slug in data, but in params
+        // when edited it has to delete cached article (cannot be set directly because it isn't whole article data)
+        cacheItem("articles", data.slug || slug, isEdit ? null : data);
+        clearCache("search");
+
+        toast(t("toast.articlePublished"), notificationTypeSuccess);
+        navigate(`/wiki/${data.slug || slug}`);
     }
 
     // async function used in createArticle and editArticle
-    const reactToError = async (fallbackNotification, res) => {
+    const reactToError = async () => {
 
         setPublishing(false);
         setPopUpOpen(false);
@@ -93,7 +105,8 @@ function ArticleEditor() {
         apiFetch("/create-article", {method: "POST", body: JSON.stringify(data)})
             .then(res => {
                 if (res.ok) {
-                    afterPublish();
+                    clearCache("stats");
+                    afterPublish(res);
                 } else {
                     reactToError(t("toast.articleCouldNotBePublished"), res);
                 }
@@ -114,7 +127,7 @@ function ArticleEditor() {
         apiFetch("/edit-article", {method: "PUT", body: JSON.stringify(data)})
             .then(res => {
                 if (res.ok) {
-                    afterPublish();
+                    afterPublish(res);
                 } else {
                     reactToError(t("toast.changesCouldNotBePublished"), res);
                 }
@@ -124,7 +137,7 @@ function ArticleEditor() {
     // pick correct method
     const publish = () => {
 
-        if (title.length < 1 || content.length < 1) return toastNotification(t("toast.missingTitleOrContent"));
+        if (title.length < 1 || content.length < 1) return toast(t("toast.missingTitleOrContent"));
 
         const publishingFunc = (isEdit ? editArticle : createArticle)
         publishingFunc();
@@ -138,10 +151,7 @@ function ArticleEditor() {
     </Medium>;
 
     // loading animation while publishing
-    if (isPublishing) return <Medium> 
-        <Loader />
-        <h2 className={styles.PublishingArticle}>{t("article.publishing")}</h2>
-    </Medium>;
+    if (isPublishing) return <ActionLoading text={t("article.publishing")} />;
 
     // not found
     if (status === 404) return <Navigate to="/404" />;
@@ -159,7 +169,7 @@ function ArticleEditor() {
                 ← {t("common.back")}
             </SimpleButton>
 
-            <span className={styles.Counters}>{t("article.counter", {chars: content.length, words: content ? content.split(" ").length : 0})}</span>
+            <span className={styles.Counters}>{t("article.counter", {chars: content.length.toLocaleString(i18n.language), words: content ? content.split(" ").length.toLocaleString(i18n.language) : 0})}</span>
 
             <SimpleButton onClick={() => setPopUpOpen(true)} className={styles.TopBarButton}>
                 {t("article.publish")}
@@ -194,15 +204,14 @@ function ArticleEditor() {
             <SimpleButton onClick={publish} className={styles.PublishPopUpButton}>{t("article.publish")}</SimpleButton>
         </PopUp>}
 
-        {isDraftPopUpOpen && <PopUp closingMethod={() => setDraftPopUpOpen(false)} className={styles.DraftPopUp}>
-            <h2 className={styles.PopUpHeading}>{t("draft.draftFound")}</h2>
-            <p>{t("draft.info")}</p>
-
-            <div className={styles.DraftPopUpButtons}>
-                <SimpleButton onClick={() => {setUseExistingDraft(true); setDraftPopUpOpen(false)}} className={styles.DraftPopUpButton}>{t("draft.use")}</SimpleButton>
-                <SimpleButton onClick={() => {setUseExistingDraft(false); setDraftPopUpOpen(false)}} className={styles.DraftPopUpButtonRed}>{t("draft.overwrite")}</SimpleButton>
-            </div>
-        </PopUp>}
+        {isDraftPopUpOpen && <ConfirmPopUp
+            title={t("draft.draftFound")}
+            text={t("draft.info")}
+            confirmText={t("draft.use")}
+            cancelText={t("draft.overwrite")}
+            onConfirm={() => {setUseExistingDraft(true); setDraftPopUpOpen(false)}}
+            onCancel={() => {setUseExistingDraft(false); setDraftPopUpOpen(false)}}
+            />}
 
     </Medium>
 }

@@ -10,7 +10,9 @@
         "add": "Añadir",
         "thereAre_one": "Hay",
         "thereAre_other": "Hay",
-        "learnMore": "Más información"
+        "learnMore": "Más información",
+        "no": "No",
+        "yes": "Sí"
     },
 
     "actions": {
@@ -85,7 +87,8 @@
         "title": "Comentarios",
         "add": "Añadir comentario",
         "post": "Enviar",
-        "noComments": "Todavía no hay comentarios"
+        "noComments": "Todavía no hay comentarios",
+        "reply": "Responder"
     },
 
     "image": { 
@@ -110,10 +113,19 @@
         "latestChanges": "Editados recientemente",
         "mostLiked": "Artículos más populares",
         "yourMostLiked": "Tus artículos más populares",
-        "revisions": "Revisiones",
         "revisionCounter": "Revisión #{{count}}",
         "createdByUser": "Creado {{time}} por {{user}}",
         "lastEditedByUser": "Editado por última vez {{time}} por {{user}}"
+    },
+
+    "revision": {
+        "title": "Revisiones",
+        "oldRevisionWarning": "Estás viendo una versión anterior de este artículo",
+        "noSummary": "Sin resumen",
+        "restore": "Restaurar",
+        "restoreInfo": "¿Quieres restaurar esta versión del artículo? La versión actual no se perderá.",
+        "restoring": "Restaurando versión...",
+        "diff": "Comparar"
     },
 
     "draft": {
@@ -121,6 +133,16 @@
         "info": "Se ha encontrado un borrador guardado automáticamente. ¿Quieres utilizarlo?",
         "use": "Usar",
         "overwrite": "Sobrescribir"
+    },
+
+    "notifications": {
+        "title": "Notificaciones",
+        "content": {
+            "article_comment": "<user>@{{user}}</user> ha comentado tu artículo <article>{{article}}</article>.",
+            "article_like": "A <user>@{{user}}</user> le gusta tu artículo <article>{{article}}</article>.",
+            "article_edit": "<user>@{{user}}</user> ha editado tu artículo <article>{{article}}</article>.",
+            "comment_reply": "<user>@{{user}}</user> ha respondido a tu comentario en <article>{{article}}</article>."
+        }
     },
 
     "user": {
@@ -162,7 +184,8 @@
         "missingTitleOrContent": "Falta el título o el contenido.",
         "deletionProposed": "Eliminación solicitada.",
         "ErrorWhileUploadingFile": "Error al subir el archivo.", 
-        "uploadedFile": "Archivo subido correctamente."
+        "uploadedFile": "Archivo subido correctamente.",
+        "revisionRestored": "El artículo se ha restaurado correctamente a esta versión."
     },
 
     "placeholder": {

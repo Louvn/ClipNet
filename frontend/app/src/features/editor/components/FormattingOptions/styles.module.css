@@ -1,0 +1,54 @@
+.Formatting {
+    display: flex;
+    gap: 48px;
+    border-bottom: 1px #444444 solid;
+    border-top: 1px #444444 solid;
+    padding: 4px 20px;
+}
+.Formatting section {
+    display: flex;
+    gap: 8px;
+}
+
+.FormattingOption {
+    all: unset;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+.FormattingOption:hover {
+    background-color: rgba(0,0,0,.05);
+}
+.FormattingOption img {
+    height: 24px;
+}
+
+.PreviewButton {
+    all: unset;
+    color: #444;
+    margin-left: auto;
+    color: #444;
+    margin-left: auto;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    opacity: 0.8;
+    border-radius: 4px;
+}
+.PreviewButton img {
+    height: 100%;
+}
+.PreviewButton:hover {
+    background-color: rgba(0,0,0,.05);
+    box-shadow: none;
+}
+
+.ImagePopUp.ImagePopUp {
+    width: 95%;
+    height: 80%;
+    max-width: 900px;
+    max-height: 800px;
+    padding: 0;
+    overflow: hidden;
+    z-index: 6;
+}

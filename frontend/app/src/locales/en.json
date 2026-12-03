@@ -10,7 +10,9 @@
         "add": "Add",
         "thereAre_one": "There is",
         "thereAre_other": "There are",
-        "learnMore": "Learn More"
+        "learnMore": "Learn More",
+        "no": "No",
+        "yes": "Yes"
     },
 
     "actions": {
@@ -85,7 +87,8 @@
         "title": "Comments",
         "add": "Add Comment",
         "post": "Post Comment",
-        "noComments": "No comments yet"
+        "noComments": "No comments yet",
+        "reply": "Reply"
     },
 
     "image": { 
@@ -110,10 +113,29 @@
         "latestChanges": "Latest Changes",
         "mostLiked": "Most Liked Articles",
         "yourMostLiked": "Your Most Liked Articles",
-        "revisions": "Revisions",
         "revisionCounter": "Revision #{{count}}",
         "createdByUser": "Created {{time}} by {{user}}",
         "lastEditedByUser": "Last edited {{time}} by {{user}}"
+    },
+
+    "revision": {
+        "title": "Revisions",
+        "oldRevisionWarning": "You are viewing an older version of this article",
+        "noSummary": "No summary",
+        "restore": "Restore",
+        "restoreInfo": "Do you want to restore this version of the article? The current version will not be lost.",
+        "restoring": "Version is being restored...",
+        "diff": "Compare"
+    },
+
+    "notifications": {
+        "title": "Notifications",
+        "content": {
+            "article_comment": "<user>@{{user}}</user> commented on your article <article>{{article}}</article>.",
+            "article_like": "<user>@{{user}}</user> likes your article <article>{{article}}</article>.",
+            "article_edit": "<user>@{{user}}</user> edited your article <article>{{article}}</article>.",
+            "comment_reply": "<user>@{{user}}</user> replied to your comment on <article>{{article}}</article>."
+        }
     },
 
     "draft": {
@@ -162,7 +184,8 @@
         "missingTitleOrContent": "Title or content is missing.",
         "deletionProposed": "Deletion proposed.",
         "ErrorWhileUploadingFile": "Error while uploading the file.", 
-        "uploadedFile": "File uploaded successfully."
+        "uploadedFile": "File uploaded successfully.",
+        "revisionRestored": "Article successfully restored to this version."
     },
 
     "placeholder": {

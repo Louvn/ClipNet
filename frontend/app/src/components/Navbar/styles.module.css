@@ -10,12 +10,12 @@
     z-index: 10;
     align-items: center;
     gap: 64px;
-    box-shadow: 0 0 4px var(--shadows);
+    box-shadow: 0 0 2px var(--shadows);
 }
 
 .RightCorner {
     display: flex;
-    gap: 32px;
+    gap: 20px;
     align-items: center;
 }
 

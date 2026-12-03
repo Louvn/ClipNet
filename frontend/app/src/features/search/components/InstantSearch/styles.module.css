@@ -1,0 +1,44 @@
+.InstantSearch {
+    background-color: transparent;
+    border-radius: 4px;
+    align-self: baseline;
+    transition: all 0.3s ease-out;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    pointer-events: none;
+}
+.InstantSearch.Show {
+    background-color: rgba(0,0,0,.2);
+    box-shadow: 0 0 2px var(--shadows);
+    pointer-events: auto;
+}
+
+.InstantSearchResults {
+    background-color: var(--cards);
+    width: 100%;
+    flex: 1;
+    padding: 10px;
+    opacity: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: all 0.2s ease-out;
+}
+.InstantSearch.Show > .InstantSearchResults {
+    opacity: 1;
+}
+
+.ShowAll {
+    color: var(--primary-color);
+    font-size: 0.9em;
+    margin-top: auto;
+}
+
+.NothingFound {
+    align-self: center;
+    color: var(--secondary-text-color);
+    font-size: 1em;
+    margin: 8px;
+}

@@ -1,10 +1,13 @@
 import {Link} from "react-router-dom";
 import styles from "./styles.module.css";
-import logoImg from "../../assets/logo-white.png";
+import logoImg from "assets/logo-white.png";
 import Menu from "../Menu";
-import InstantSearch from "../InstantSearch";
+import InstantSearch from "features/search/components/InstantSearch";
+import NotificationBell from "features/notifications/NotificationBell";
 
 function Navbar() {
+
+
     return <nav className={styles.Navbar}>
         <Link to="/" className={styles.Logo}>
             <img src={logoImg} alt="" className={`${styles.LogoImg} noInvert`} />
@@ -14,6 +17,7 @@ function Navbar() {
         <InstantSearch />
 
         <div className={styles.RightCorner}>
+            <NotificationBell />
             <Menu />
         </div>
     </nav>

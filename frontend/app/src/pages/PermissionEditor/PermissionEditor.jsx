@@ -1,15 +1,15 @@
-import Medium from "../../components/Medium/Medium";
+import Medium from "components/Medium/Medium";
 import { useNavigate, useParams } from "react-router-dom";
 import { useArticle } from "../../hooks/api/useArticle";
-import Loader from "../../components/Loader";
+import Loader from "components/Loader";
 import { useUserIndex } from "../../context/UserIndexContext";
 import { useState } from "react";
 import { useAPI } from "../../hooks/api/useAPI";
 import { notificationTypeSuccess, useToastNotification } from "../../context/ToastNotificationContext";
 import { useTranslation } from "react-i18next";
 import styles from "./styles.module.css";
-import Select from "../../components/Select";
-import SimpleButton from "../../components/SimpleButton";
+import Select from "components/Select";
+import SimpleButton from "components/SimpleButton";
 
 function PermissionEditor() {
 
@@ -17,7 +17,7 @@ function PermissionEditor() {
     const {slug} = useParams();
     const {article, setArticle, loading} = useArticle(slug);
     const apiFetch = useAPI();
-    const toastNotification = useToastNotification();
+    const toast = useToastNotification();
     const navigate = useNavigate();
 
     const userIndex = useUserIndex();
@@ -59,9 +59,9 @@ function PermissionEditor() {
             edit_permission: article.edit_permission
         })});
 
-        if (!res.ok) return toastNotification(t("toast.errorWhileSavingChanges"));
+        if (!res.ok) return toast(t("toast.errorWhileSavingChanges"));
 
-        toastNotification(t("toast.changesSaved"), notificationTypeSuccess);
+        toast(t("toast.changesSaved"), notificationTypeSuccess);
         navigate(`/wiki/${slug}`);
 
     }
