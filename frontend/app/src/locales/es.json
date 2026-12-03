@@ -142,7 +142,8 @@
             "article_like": "A <user>@{{user}}</user> le gusta tu artículo <article>{{article}}</article>.",
             "article_edit": "<user>@{{user}}</user> ha editado tu artículo <article>{{article}}</article>.",
             "comment_reply": "<user>@{{user}}</user> ha respondido a tu comentario en <article>{{article}}</article>."
-        }
+        },
+        "noNotifications": "Todavía no hay notificaciones."
     },
 
     "user": {

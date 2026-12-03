@@ -135,7 +135,8 @@
             "article_like": "<user>@{{user}}</user> vindt je artikel <article>{{article}}</article> leuk.",
             "article_edit": "<user>@{{user}}</user> heeft je artikel <article>{{article}}</article> bewerkt.",
             "comment_reply": "<user>@{{user}}</user> heeft gereageerd op je reactie bij <article>{{article}}</article>."
-        }
+        },
+        "noNotifications": "Je hebt nog geen meldingen."
     },
 
     "draft": {

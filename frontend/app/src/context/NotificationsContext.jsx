@@ -1,13 +1,9 @@
 import { useNotifications } from "hooks/api/useNotifications";
 import { createContext, useContext } from "react";
-import { useAuth } from "./AuthContext";
 
 const NotificationContext = createContext();
 
-export function NotificationContextProvider({ children }) {
-
-    const {userLoading, isLoggedIn} = useAuth();
-    if (userLoading || !isLoggedIn) return children; 
+export function NotificationContextProvider({ children }) { 
 
     const data = useNotifications();
     

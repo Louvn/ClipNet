@@ -46,6 +46,8 @@ function Notifications() {
                 </React.Fragment>
             ))}
 
+            {notifications.length === 0 && <em>{t("notifications.noNotifications")}</em>}
+
         </div>
 
     </Medium>

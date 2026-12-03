@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { useAPI } from "./useAPI";
+import { useAuth } from "context/AuthContext";
 
 export function useNotifications() {
 
+    const {isLoggedIn} = useAuth();
     const [notifications, setNotifications] = useState(null);
     const [loading, setLoading] = useState(true);
     const [status, setStatus] = useState(null);
@@ -11,6 +13,8 @@ export function useNotifications() {
     const apiFetch = useAPI();
 
     const loadNotifications = useCallback((mark_as_read = false) => {
+
+        if (!isLoggedIn) return;
 
         setLoading(true);
         
@@ -24,10 +28,10 @@ export function useNotifications() {
             .catch(setError)
 
             .finally(() => setLoading(false))
-    }, [apiFetch]);
+    }, [isLoggedIn]);
 
     useEffect(() => {
-
+        
         loadNotifications();
 
     }, []);
